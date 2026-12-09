@@ -439,11 +439,7 @@ document.getElementById("pay").addEventListener("click",function(){
  var code=emv(PIX_KEY,LAST.amt,LAST.code.replace(/\W/g,"").slice(0,25));
  var q=qrcode(0,"M");q.addData(code);q.make();document.getElementById("qr").src=q.createDataURL(6,2);
  document.getElementById("pk").textContent=PIX_KEY;document.getElementById("pc").textContent=code;ok.hidden=false;msg.textContent="";
- if(WA_NUMBER){var a=document.getElementById("paid");a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Olá! Já paguei o pedido "+LAST.code+" do MUNDO.
-Negócio: "+LAST.biz+"
-Módulos: "+LAST.mods+"
-Valor: R$ "+LAST.amt+"/mês
-Segue o comprovante.");a.hidden=false;document.getElementById("aftr").textContent="Depois de pagar, toque em Já paguei e envie o comprovante. Aí a sua cópia é preparada."}
+ if(WA_NUMBER){var a=document.getElementById("paid");a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Olá! Já paguei o pedido "+LAST.code+" do MUNDO.\nNegócio: "+LAST.biz+"\nMódulos: "+LAST.mods+"\nValor: R$ "+LAST.amt+"/mês\nSegue o comprovante.");a.hidden=false;document.getElementById("aftr").textContent="Depois de pagar, toque em Já paguei e envie o comprovante. Aí a sua cópia é preparada."}
  box.scrollIntoView({behavior:"smooth",block:"start"})});
 function cp(id,btn){document.getElementById(btn).addEventListener("click",function(){var t=document.getElementById(id).textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent="OK"})}
 cp("pk","cpk");cp("pc","cpc");
