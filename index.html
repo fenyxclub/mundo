@@ -162,6 +162,7 @@
   #qr{background:#fff;padding:10px;border-radius:12px}
   .k{font-size:13px;margin:14px 0 6px}
   code{display:block;word-break:break-all;background:#0a1020;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px;font-size:13px;color:#fff;text-align:left}
+  .paid[hidden]{display:none}
   .paid{display:block;margin-top:18px;text-align:center;text-decoration:none}
   .cp{margin-top:8px;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--neon);background:transparent;color:#fff;font-size:15px;cursor:pointer}
   .limits{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:24px}
@@ -393,6 +394,7 @@
 <footer class="wrap reveal">
   <div class="fenyx">FENYX CLUB</div>
   <p>O MUNDO é feito pela Fenyx Club: posts, sites e serviços digitais para negócios, atendimento online em todo o Brasil.</p>
+  <a class="flink" href="https://wa.me/5571998433066" target="_blank" rel="noopener" style="margin-right:8px">Falar com a gente no WhatsApp ↗</a>
   <a class="flink" href="https://fenyxclub.netlify.app" target="_blank" rel="noopener">Conhecer a Fenyx Club ↗</a>
 </footer>
 
@@ -421,11 +423,11 @@ f.addEventListener("submit",function(e){e.preventDefault();er.textContent="";
  fd.append("detalhes","PEDIDO MUNDO | idioma da cópia: "+f.idioma.value+" | página: "+L);fd.append("itens","MUNDO: "+items);fd.append("total",total);fd.append("recorrencia","mensal");fd.append("referencias","(nenhuma)");
  var b=document.getElementById("sb");b.disabled=true;b.textContent=Z.sending;
  fetch("https://fenyxclub.netlify.app/",{method:"POST",body:fd,mode:"no-cors"}).then(function(){
-  document.getElementById("oc").textContent=code;document.getElementById("dtot").textContent=Z.tot+(s.pk?Z.cur+Z.p:Z.cur+(s.n*Z.m))+Z.mo;LAST={code:code,amt:s.pk?Z.p:s.n*Z.m};f.hidden=true;var d=document.getElementById("dn");d.hidden=false;d.scrollIntoView({behavior:"smooth",block:"center"})
+  document.getElementById("oc").textContent=code;document.getElementById("dtot").textContent=Z.tot+(s.pk?Z.cur+Z.p:Z.cur+(s.n*Z.m))+Z.mo;LAST={code:code,amt:s.pk?Z.p:s.n*Z.m,biz:nm,mods:items};f.hidden=true;var d=document.getElementById("dn");d.hidden=false;d.scrollIntoView({behavior:"smooth",block:"center"})
  }).catch(function(){er.textContent=Z.e4;b.disabled=false;b.textContent=Z.send});
 });
 var PIX_KEY="58c26f5b-01f5-4045-b2d4-dc991fb8713b";
-var WA_NUMBER="";
+var WA_NUMBER="5571998433066";
 var LAST=null;
 function crc(str){var c=0xFFFF;for(var i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return ("0000"+c.toString(16).toUpperCase()).slice(-4)}
 function tlv(id,v){return id+("0"+v.length).slice(-2)+v}
@@ -437,7 +439,11 @@ document.getElementById("pay").addEventListener("click",function(){
  var code=emv(PIX_KEY,LAST.amt,LAST.code.replace(/\W/g,"").slice(0,25));
  var q=qrcode(0,"M");q.addData(code);q.make();document.getElementById("qr").src=q.createDataURL(6,2);
  document.getElementById("pk").textContent=PIX_KEY;document.getElementById("pc").textContent=code;ok.hidden=false;msg.textContent="";
- if(WA_NUMBER){var a=document.getElementById("paid");a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Olá! Já paguei o pedido "+LAST.code+" do MUNDO ("+LAST.amt+" reais). Segue o comprovante.");a.hidden=false;document.getElementById("aftr").textContent="Depois de pagar, toque em Já paguei e envie o comprovante. Aí a sua cópia é preparada."}
+ if(WA_NUMBER){var a=document.getElementById("paid");a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Olá! Já paguei o pedido "+LAST.code+" do MUNDO.
+Negócio: "+LAST.biz+"
+Módulos: "+LAST.mods+"
+Valor: R$ "+LAST.amt+"/mês
+Segue o comprovante.");a.hidden=false;document.getElementById("aftr").textContent="Depois de pagar, toque em Já paguei e envie o comprovante. Aí a sua cópia é preparada."}
  box.scrollIntoView({behavior:"smooth",block:"start"})});
 function cp(id,btn){document.getElementById(btn).addEventListener("click",function(){var t=document.getElementById(id).textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent="OK"})}
 cp("pk","cpk");cp("pc","cpc");
