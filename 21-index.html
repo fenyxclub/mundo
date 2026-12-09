@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MUNDO — Ferramentas grátis para o seu negócio | Fenyx Club</title>
+<meta name="description" content="MUNDO: 9 ferramentas grátis para quem toca o negócio sozinho. Funcionam no celular, sem cadastro, e os dados ficam só no seu aparelho.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#04060c;
+    --bg2:#070b16;
+    --card:#0a1120;
+    --line:rgba(64,150,255,.18);
+    --neon:#3aa0ff;
+    --neon2:#6fd2ff;
+    --txt:#e8f1ff;
+    --dim:#9db4d4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;
+    background:linear-gradient(90deg,var(--neon),var(--neon2));
+    box-shadow:0 0 12px var(--neon);
+    z-index:50;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 20px}
+  /* orbs */
+  .orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.28;pointer-events:none;z-index:0}
+  .orb.a{width:340px;height:340px;background:#0b5fd0;top:-120px;right:-140px}
+  .orb.b{width:280px;height:280px;background:#00c2ff;top:46%;left:-160px;opacity:.16}
+  .orb.c{width:320px;height:320px;background:#0b5fd0;bottom:-140px;right:-120px;opacity:.2}
+  header,section,footer{position:relative;z-index:1}
+  /* hero */
+  .hero{min-height:92svh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:48px 0 32px}
+  .kicker{
+    display:inline-block;align-self:center;
+    font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--neon2);
+    border:1px solid var(--line);border-radius:999px;padding:7px 16px;
+    background:rgba(10,30,60,.35);backdrop-filter:blur(4px);
+  }
+  h1.logo{
+    font-size:clamp(72px,22vw,120px);
+    font-weight:900;letter-spacing:.06em;line-height:1.05;margin:26px 0 10px;
+    background:linear-gradient(180deg,#fff 10%,var(--neon2) 45%,var(--neon) 75%,#0b4fb8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 26px rgba(58,160,255,.45));
+  }
+  .tag{font-size:clamp(20px,5.6vw,26px);font-weight:700;margin-bottom:14px}
+  .sub{color:var(--dim);font-size:16px;max-width:40ch;margin:0 auto 30px}
+  .cta{
+    display:inline-block;align-self:center;text-decoration:none;
+    background:linear-gradient(90deg,var(--neon),#0b6fe0);color:#fff;
+    font-weight:700;font-size:16px;padding:15px 34px;border-radius:999px;
+    box-shadow:0 0 26px rgba(58,160,255,.5),inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .15s ease;
+  }
+  .cta:active{transform:scale(.97)}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .badge{
+    font-size:12.5px;color:var(--dim);
+    border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:6px 13px;
+    background:rgba(255,255,255,.03);
+  }
+  .scroll-hint{margin-top:38px;color:var(--dim);font-size:13px;animation:float 2.2s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  /* sections */
+  h2{font-size:clamp(26px,7vw,32px);font-weight:800;margin-bottom:8px}
+  h2 .hl{color:var(--neon2)}
+  .lead{color:var(--dim);margin-bottom:26px;font-size:15.5px}
+  section{padding:44px 0}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+  /* steps */
+  .steps{display:flex;flex-direction:column;gap:14px}
+  .step{
+    display:flex;gap:15px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;
+  }
+  .step .n{
+    flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    font-weight:800;color:#fff;background:linear-gradient(135deg,var(--neon),#0b4fb8);
+    box-shadow:0 0 14px rgba(58,160,255,.45);
+  }
+  .step b{display:block;margin-bottom:2px}
+  .step span{color:var(--dim);font-size:14.5px}
+  /* module cards */
+  .mods{display:flex;flex-direction:column;gap:16px}
+  .mod{
+    background:linear-gradient(180deg,rgba(16,30,56,.65),rgba(8,14,28,.9));
+    border:1px solid var(--line);border-radius:22px;padding:22px;
+    position:relative;overflow:hidden;
+  }
+  .mod::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(111,210,255,.7),transparent);
+  }
+  .mod .top{display:flex;align-items:center;gap:13px;margin-bottom:10px}
+  .mod .ic{
+    flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+    background:rgba(58,160,255,.12);border:1px solid rgba(58,160,255,.3);
+    box-shadow:inset 0 0 14px rgba(58,160,255,.15);
+  }
+  .mod .ic svg{width:23px;height:23px;stroke:var(--neon2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .mod h3{font-size:18.5px;font-weight:800}
+  .mod .mini{font-size:12px;color:var(--neon2);letter-spacing:.04em}
+  .mod p{color:var(--dim);font-size:14.5px;margin-bottom:16px}
+  .open{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    text-decoration:none;color:#fff;font-weight:700;font-size:15px;
+    border:1px solid rgba(58,160,255,.55);border-radius:14px;padding:13px;
+    background:rgba(58,160,255,.13);
+    box-shadow:0 0 18px rgba(58,160,255,.18);
+    transition:transform .15s ease,background .2s ease;
+  }
+  .open:active{transform:scale(.98);background:rgba(58,160,255,.25)}
+  /* honesty */
+  .limits{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:24px}
+  .limits h2{font-size:22px}
+  .limits li{color:var(--dim);font-size:14.5px;margin:12px 0 0 18px}
+  .limits li::marker{color:var(--neon)}
+  /* footer */
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:40px 0 56px;text-align:center}
+  .fenyx{font-weight:900;letter-spacing:.14em;font-size:15px;
+    background:linear-gradient(90deg,var(--neon2),var(--neon));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  footer p{color:var(--dim);font-size:13.5px;margin:10px auto 18px;max-width:34ch}
+  .flink{color:var(--neon2);text-decoration:none;font-weight:700;font-size:15px;
+    border:1px solid rgba(58,160,255,.4);border-radius:999px;padding:11px 24px;display:inline-block}
+  @media(min-width:760px){
+    .wrap{max-width:960px;padding:0 32px}
+    .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<header class="hero wrap">
+  <span class="kicker">Fenyx Club apresenta</span>
+  <h1 class="logo">MUNDO</h1>
+  <p class="tag">Ferramentas grátis para quem toca o negócio sozinho.</p>
+  <p class="sub">9 módulos que funcionam direto no celular, sem cadastro e sem mensalidade. Você anota, o módulo organiza — e o WhatsApp leva a mensagem pronta.</p>
+  <a class="cta" href="#modulos">Conhecer os módulos</a>
+  <div class="badges">
+    <span class="badge">Grátis</span>
+    <span class="badge">Sem cadastro</span>
+    <span class="badge">Dados só no seu aparelho</span>
+    <span class="badge">Feito para o celular</span>
+  </div>
+  <div class="scroll-hint">▼ deslize para ver</div>
+</header>
+
+<section class="wrap reveal">
+  <h2>Como <span class="hl">funciona</span></h2>
+  <p class="lead">Cada módulo abre vazio, esperando os seus dados. Se quiser ver cheio primeiro, toque em "Ver um exemplo" dentro dele.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><b>Escolha um módulo</b><span>Toque em "Abrir módulo". Funciona no navegador do celular, sem baixar nada.</span></div></div>
+    <div class="step"><div class="n">2</div><div><b>Anote os seus dados</b><span>Clientes, dívidas, produtos, posts. Tudo fica salvo só no seu aparelho.</span></div></div>
+    <div class="step"><div class="n">3</div><div><b>Use no dia a dia</b><span>Lembretes, cobranças e mensagens prontas para enviar pelo WhatsApp.</span></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="modulos">
+  <div class="reveal">
+    <h2>Os <span class="hl">módulos</span></h2>
+    <p class="lead">Use um ou use todos. Cada um resolve uma parte do negócio.</p>
+  </div>
+  <div class="mods">
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
+        <div><h3>Painel Único</h3><div class="mini">O centro do negócio</div></div>
+      </div>
+      <p>Seu negócio em 3 avisos por dia. O painel lê seus números e mostra só o que precisa de você agora: quem cobrar, o que entregar, como está o caixa.</p>
+      <a class="open" href="https://fenyxclub.github.io/painel-unico/" target="_blank" rel="noopener">Abrir módulo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+        <div><h3>Clientes com lembretes</h3><div class="mini">Quem chamar hoje</div></div>
+      </div>
+      <p>Todo dia mostra quem você deve chamar — aniversário, cliente sumido, hora de comprar de novo — com a mensagem pronta no WhatsApp.</p>
+      <a class="open" href="https://fenyxclub.github.io/clientes-lembretes/" target="_blank" rel="noopener">Abrir módulo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><path d="M9 20v-6h6v6"/></svg></div>
+        <div><h3>Vitrine Mundo</h3><div class="mini">Sua loja em um link</div></div>
+      </div>
+      <p>Seus produtos em um link só. O cliente abre e vê a vitrine no idioma e na moeda dele, monta a sacola e pede no seu WhatsApp.</p>
+      <a class="open" href="https://fenyxclub.github.io/vitrine-mundo/" target="_blank" rel="noopener">Abrir módulo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div>
+        <div><h3>Cadeira Cheia</h3><div class="mini">Fila de espera</div></div>
+      </div>
+      <p>Fila de espera no celular. Abriu uma vaga? Toque em chamar e o WhatsApp abre com a mensagem pronta para o próximo da fila.</p>
+      <a class="open" href="https://fenyxclub.github.io/cadeira-cheia/" target="_blank" rel="noopener">Abrir módulo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.8c0-1.2 1-2 2.5-2s2.5.8 2.5 1.9c0 2.7-5 2.2-5 4.9 0 1.1 1 1.9 2.5 1.9s2.5-.8 2.5-2"/><path d="M12 6v12"/></svg></div>
+        <div><h3>Dinheiro</h3><div class="mini">Caixa, orçamentos e dívidas</div></div>
+      </div>
+      <p>Caixa do mês, orçamentos com validade e a lista de quem te deve. O atraso é calculado pela data e a cobrança sai pronta no WhatsApp.</p>
+      <a class="open" href="https://fenyxclub.github.io/dinheiro-mundo/" target="_blank" rel="noopener">Abrir módulo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+        <div><h3>Acordos com etapas e prova</h3><div class="mini">Encomendas grandes</div></div>
+      </div>
+      <p>Divida o combinado em etapas com prazo. Cada entrega registrada vira prova, com data e hora. Atrasou, o módulo marca e monta a cobrança.</p>
+      <a class="open" href="https://fenyxclub.github.io/acordos-mundo/" target="_blank" rel="noopener">Abrir módulo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+        <div><h3>Conteúdo e Marketing</h3><div class="mini">O que faz virar pedido</div></div>
+      </div>
+      <p>Anote em 1 minuto o resultado de cada post. Com alguns registros, o módulo mostra o que funciona melhor e sugere o próximo post.</p>
+      <a class="open" href="https://fenyxclub.github.io/conteudo-mundo/" target="_blank" rel="noopener">Abrir módulo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.5 0-2.9-.3-4.1-.9L3 20l1.2-4.1a8 8 0 0 1-1.2-4.4A8.4 8.4 0 0 1 11.5 3a8.4 8.4 0 0 1 9.5 8.5z"/></svg></div>
+        <div><h3>Pergunte ao MUNDO</h3><div class="mini">Assistente de negócio</div></div>
+      </div>
+      <p>Preencha seus números e pergunte: "como aumento as vendas?". Receba um plano montado com a sua realidade. (Simulação por regras, não é IA.)</p>
+      <a class="open" href="https://fenyxclub.github.io/pergunte-mundo/" target="_blank" rel="noopener">Abrir módulo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+        <div><h3>Atendente no WhatsApp</h3><div class="mini">Respostas prontas</div></div>
+      </div>
+      <p>Gere mensagem de saudação, de ausência e respostas rápidas prontas para colar no seu WhatsApp Business. Sem conectar nada.</p>
+      <a class="open" href="https://fenyxclub.github.io/atendente-mundo/" target="_blank" rel="noopener">Abrir módulo ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="limits">
+    <h2>Combinado, <span class="hl">sem letra miúda</span></h2>
+    <ul>
+      <li>Nada é enviado sozinho: você confere cada mensagem antes de mandar no WhatsApp.</li>
+      <li>Seus dados ficam salvos só no aparelho onde você anotou. Apagou, acabou.</li>
+      <li>O módulo Acordos organiza e guarda provas, mas não é contrato nem documento legal.</li>
+      <li>O Pergunte ao MUNDO é uma simulação por regras: ajuda para decidir, não garantia.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="wrap reveal">
+  <div class="fenyx">FENYX CLUB</div>
+  <p>O MUNDO é feito pela Fenyx Club: posts, sites e serviços digitais para negócios, atendimento online em todo o Brasil.</p>
+  <a class="flink" href="https://fenyxclub.netlify.app" target="_blank" rel="noopener">Conhecer a Fenyx Club ↗</a>
+</footer>
+
+<script>
+  // scroll progress
+  const prog=document.getElementById('prog');
+  addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    prog.style.width=(p*100)+'%';
+  },{passive:true});
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script>
+window.__mI18n=1;
+var DICT={
+"MUNDO — Ferramentas grátis para o seu negócio | Fenyx Club":["MUNDO — Free tools for your business | Fenyx Club","MUNDO — Herramientas gratis para tu negocio | Fenyx Club"],
+"Fenyx Club apresenta":["Fenyx Club presents","Fenyx Club presenta"],
+"Ferramentas grátis para quem toca o negócio sozinho.":["Free tools for one-person businesses.","Herramientas gratis para quien lleva su negocio solo."],
+"9 módulos que funcionam direto no celular, sem cadastro e sem mensalidade. Você anota, o módulo organiza — e o WhatsApp leva a mensagem pronta.":["9 modules that work right on your phone, no signup and no monthly fee. You write things down, the module organizes — and WhatsApp delivers the ready message.","9 módulos que funcionan directo en el celular, sin registro y sin mensualidad. Tú anotas, el módulo organiza — y WhatsApp lleva el mensaje listo."],
+"Conhecer os módulos":["See the modules","Conocer los módulos"],
+"Grátis":["Free","Gratis"],
+"Sem cadastro":["No signup","Sin registro"],
+"Dados só no seu aparelho":["Data only on your device","Datos solo en tu aparato"],
+"Feito para o celular":["Made for the phone","Hecho para el celular"],
+"▼ deslize para ver":["▼ scroll to see","▼ desliza para ver"],
+"Como":["How","Cómo"],
+"funciona":["it works","funciona"],
+"Cada módulo abre vazio, esperando os seus dados. Se quiser ver cheio primeiro, toque em \"Ver um exemplo\" dentro dele.":["Each module opens empty, waiting for your data. If you want to see it full first, tap \"See a sample\" inside it.","Cada módulo abre vacío, esperando tus datos. Si quieres verlo lleno primero, toca \"Ver un ejemplo\" dentro de él."],
+"Escolha um módulo":["Pick a module","Elige un módulo"],
+"Toque em \"Abrir módulo\". Funciona no navegador do celular, sem baixar nada.":["Tap \"Open module\". It works in the phone's browser, nothing to download.","Toca \"Abrir módulo\". Funciona en el navegador del celular, sin descargar nada."],
+"Anote os seus dados":["Write down your data","Anota tus datos"],
+"Clientes, dívidas, produtos, posts. Tudo fica salvo só no seu aparelho.":["Clients, debts, products, posts. Everything stays saved only on your device.","Clientes, deudas, productos, posts. Todo queda guardado solo en tu aparato."],
+"Use no dia a dia":["Use it every day","Úsalo en el día a día"],
+"Lembretes, cobranças e mensagens prontas para enviar pelo WhatsApp.":["Reminders, payment requests and ready messages to send through WhatsApp.","Recordatorios, cobros y mensajes listos para enviar por WhatsApp."],
+"Os":["The","Los"],
+"módulos":["modules","módulos"],
+"Use um ou use todos. Cada um resolve uma parte do negócio.":["Use one or use them all. Each one solves a part of the business.","Usa uno o úsalos todos. Cada uno resuelve una parte del negocio."],
+"Painel Único":["Painel Único","Painel Único"],
+"O centro do negócio":["The business hub","El centro del negocio"],
+"Seu negócio em 3 avisos por dia. O painel lê seus números e mostra só o que precisa de você agora: quem cobrar, o que entregar, como está o caixa.":["Your business in 3 alerts a day. The panel reads your numbers and shows only what needs you now: who to collect from, what to deliver, how cash is doing.","Tu negocio en 3 avisos al día. El panel lee tus números y muestra solo lo que te necesita ahora: a quién cobrar, qué entregar, cómo está la caja."],
+"Abrir módulo ↗":["Open module ↗","Abrir módulo ↗"],
+"Clientes com lembretes":["Clients with reminders","Clientes con recordatorios"],
+"Quem chamar hoje":["Who to call today","A quién llamar hoy"],
+"Todo dia mostra quem você deve chamar — aniversário, cliente sumido, hora de comprar de novo — com a mensagem pronta no WhatsApp.":["Every day it shows who you should call — birthday, gone-quiet client, time to reorder — with the message ready on WhatsApp.","Cada día muestra a quién debes llamar — cumpleaños, cliente desaparecido, hora de volver a comprar — con el mensaje listo en WhatsApp."],
+"Vitrine Mundo":["Vitrine Mundo","Vitrine Mundo"],
+"Sua loja em um link":["Your shop in one link","Tu tienda en un enlace"],
+"Seus produtos em um link só. O cliente abre e vê a vitrine no idioma e na moeda dele, monta a sacola e pede no seu WhatsApp.":["Your products in one single link. The client opens it and sees the shop in their language and currency, fills the bag and orders on your WhatsApp.","Tus productos en un solo enlace. El cliente lo abre y ve la tienda en su idioma y moneda, arma la bolsa y pide por tu WhatsApp."],
+"Cadeira Cheia":["Cadeira Cheia","Cadeira Cheia"],
+"Fila de espera":["Waiting list","Lista de espera"],
+"Fila de espera no celular. Abriu uma vaga? Toque em chamar e o WhatsApp abre com a mensagem pronta para o próximo da fila.":["A waiting list on your phone. A spot opened? Tap call and WhatsApp opens with the message ready for the next in line.","Lista de espera en el celular. ¿Se abrió un turno? Toca llamar y WhatsApp abre con el mensaje listo para el siguiente de la fila."],
+"Dinheiro":["Money","Dinero"],
+"Caixa, orçamentos e dívidas":["Cash, quotes and debts","Caja, presupuestos y deudas"],
+"Caixa do mês, orçamentos com validade e a lista de quem te deve. O atraso é calculado pela data e a cobrança sai pronta no WhatsApp.":["Month's cash, quotes with expiry and the list of who owes you. The delay is calculated by date and the payment request comes out ready on WhatsApp.","Caja del mes, presupuestos con validez y la lista de quién te debe. El atraso se calcula por la fecha y el cobro sale listo en WhatsApp."],
+"Acordos com etapas e prova":["Agreements with stages and proof","Acuerdos con etapas y prueba"],
+"Encomendas grandes":["Big orders","Pedidos grandes"],
+"Divida o combinado em etapas com prazo. Cada entrega registrada vira prova, com data e hora. Atrasou, o módulo marca e monta a cobrança.":["Split the agreement into stages with deadlines. Each recorded delivery becomes proof, with date and time. If it's late, the module flags it and drafts the payment request.","Divide lo acordado en etapas con plazo. Cada entrega registrada se vuelve prueba, con fecha y hora. Si se atrasa, el módulo lo marca y prepara el cobro."],
+"Conteúdo e Marketing":["Content and Marketing","Contenido y Marketing"],
+"O que faz virar pedido":["What turns into orders","Lo que convierte en pedidos"],
+"Anote em 1 minuto o resultado de cada post. Com alguns registros, o módulo mostra o que funciona melhor e sugere o próximo post.":["Write down each post's results in 1 minute. With a few records, the module shows what works best and suggests the next post.","Anota en 1 minuto el resultado de cada post. Con algunos registros, el módulo muestra lo que funciona mejor y sugiere el próximo post."],
+"Pergunte ao MUNDO":["Ask MUNDO","Pregúntale a MUNDO"],
+"Assistente de negócio":["Business assistant","Asistente de negocio"],
+"Preencha seus números e pergunte: \"como aumento as vendas?\". Receba um plano montado com a sua realidade. (Simulação por regras, não é IA.)":["Fill in your numbers and ask: \"how do I increase sales?\". Get a plan built from your reality. (Rule-based simulation, not AI.)","Completa tus números y pregunta: \"¿cómo aumento las ventas?\". Recibe un plan armado con tu realidad. (Simulación por reglas, no es IA.)"],
+"Atendente no WhatsApp":["WhatsApp attendant","Atendente en WhatsApp"],
+"Respostas prontas":["Ready replies","Respuestas listas"],
+"Gere mensagem de saudação, de ausência e respostas rápidas prontas para colar no seu WhatsApp Business. Sem conectar nada.":["Generate a greeting message, an away message and quick replies ready to paste into your WhatsApp Business. Without connecting anything.","Genera mensaje de saludo, de ausencia y respuestas rápidas listas para pegar en tu WhatsApp Business. Sin conectar nada."],
+"Combinado,":["Deal,","Trato,"],
+"sem letra miúda":["no fine print","sin letra pequeña"],
+"Nada é enviado sozinho: você confere cada mensagem antes de mandar no WhatsApp.":["Nothing is sent by itself: you review every message before sending it on WhatsApp.","Nada se envía solo: tú revisas cada mensaje antes de mandarlo por WhatsApp."],
+"Seus dados ficam salvos só no aparelho onde você anotou. Apagou, acabou.":["Your data stays saved only on the device where you wrote it. Deleted, gone.","Tus datos quedan guardados solo en el aparato donde los anotaste. Si los borras, se acabó."],
+"O módulo Acordos organiza e guarda provas, mas não é contrato nem documento legal.":["The Acordos module organizes and stores proof, but it is not a contract or legal document.","El módulo Acuerdos organiza y guarda pruebas, pero no es contrato ni documento legal."],
+"O Pergunte ao MUNDO é uma simulação por regras: ajuda para decidir, não garantia.":["Ask MUNDO is a rule-based simulation: help to decide, not a guarantee.","Pregúntale a MUNDO es una simulación por reglas: ayuda para decidir, no una garantía."],
+"FENYX CLUB":["FENYX CLUB","FENYX CLUB"],
+"O MUNDO é feito pela Fenyx Club: posts, sites e serviços digitais para negócios, atendimento online em todo o Brasil.":["MUNDO is made by Fenyx Club: posts, websites and digital services for businesses, serving online across Brazil.","MUNDO es hecho por Fenyx Club: posts, sitios y servicios digitales para negocios, atención online en todo Brasil."],
+"Conhecer a Fenyx Club ↗":["Meet Fenyx Club ↗","Conocer Fenyx Club ↗"]
+};
+var RULES=[];
+
+(function(){
+if(window.__mI18n)return;window.__mI18n=1;
+var LANG="";
+try{LANG=localStorage.getItem("mundo-lang")||""}catch(e){}
+if(LANG!=="pt"&&LANG!=="en"&&LANG!=="es"){LANG=(navigator.language||"pt").slice(0,2).toLowerCase();if(LANG!=="pt"&&LANG!=="es")LANG="en"}
+var LI=(LANG==="en")?0:1;
+var LOCALE={pt:"pt-BR",en:"en-US",es:"es-ES"}[LANG];
+function tr(s){if(LANG==="pt"||s==null)return s;s=String(s);var d=DICT[s];if(d)return d[LI];
+ for(var i=0;i<RULES.length;i++){var re=RULES[i][0];re.lastIndex=0;if(re.test(s)){re.lastIndex=0;s=s.replace(re,RULES[i][1][LI]);if(DICT[s])return DICT[s][LI]}}
+ var DW={en:{"janeiro":"January","fevereiro":"February","março":"March","abril":"April","maio":"May","junho":"June","julho":"July","agosto":"August","setembro":"September","outubro":"October","novembro":"November","dezembro":"December","segunda-feira":"Monday","terça-feira":"Tuesday","quarta-feira":"Wednesday","quinta-feira":"Thursday","sexta-feira":"Friday","sábado":"Saturday","domingo":"Sunday"},es:{"janeiro":"enero","fevereiro":"febrero","março":"marzo","maio":"mayo","junho":"junio","julio":"julio","agosto":"agosto","setembro":"septiembre","outubro":"octubre","novembro":"noviembre","dezembro":"diciembre","segunda-feira":"lunes","terça-feira":"martes","quarta-feira":"miércoles","quinta-feira":"jueves","sexta-feira":"viernes","sábado":"sábado","domingo":"domingo"}};
+ s=s.replace(/janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|segunda-feira|terça-feira|quarta-feira|quinta-feira|sexta-feira|sábado|domingo/g,function(w){return DW[LANG][w]||w});
+ if(LANG==="en")s=s.replace(/(\d+) de ([A-Z][a-z]+)/g,"$2 $1");
+ return s}
+function trUrl(u){var m=/^(https?:\/\/wa\.me\/\d+\?text=)([\s\S]*)$/.exec(u||"");if(!m)return u;try{return m[1]+encodeURIComponent(tr(decodeURIComponent(m[2])))}catch(e){return u}}
+if(LANG!=="pt"){
+ var DP=Date.prototype,NP=Number.prototype,_td=DP.toLocaleDateString,_ts=DP.toLocaleString,_ns=NP.toLocaleString;
+ DP.toLocaleDateString=function(l,o){return _td.call(this,l==="pt-BR"?LOCALE:(l||LOCALE),o)};
+ DP.toLocaleString=function(l,o){return _ts.call(this,l==="pt-BR"?LOCALE:(l||LOCALE),o)};
+ NP.toLocaleString=function(l,o){return _ns.call(this,l==="pt-BR"?LOCALE:(l||LOCALE),o)};
+ var _cf=window.confirm,_pr=window.prompt,_al=window.alert,_op=window.open;
+ window.confirm=function(m){return _cf.call(window,tr(m))};
+ window.prompt=function(m,d){return _pr.call(window,tr(m),d)};
+ window.alert=function(m){return _al.call(window,tr(m))};
+ window.open=function(u,t,f){return _op.call(window,trUrl(u),t,f)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){var _cw=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=function(t){return _cw(tr(t))}}
+}
+function trEl(e){
+ if(e.nodeType===3){var t=e.nodeValue,tt=t.replace(/^\s+|\s+$/g,"");if(!tt)return;var r=tr(tt);if(r!==tt)e.nodeValue=t.replace(tt,r);return}
+ if(e.nodeType!==1)return;
+ var tag=e.tagName;
+ if(tag==="SCRIPT"||tag==="STYLE"||tag==="NOSCRIPT")return;
+ if(tag==="OPTION"&&!e.hasAttribute("value"))e.setAttribute("value",e.textContent);
+ if(e.hasAttribute("placeholder")){var p=e.getAttribute("placeholder"),rp=tr(p);if(rp!==p)e.setAttribute("placeholder",rp)}
+ if(e.hasAttribute("title")){var ti=e.getAttribute("title"),rt=tr(ti);if(rt!==ti)e.setAttribute("title",rt)}
+ if(e.hasAttribute("aria-label")){var a=e.getAttribute("aria-label"),ra=tr(a);if(ra!==a)e.setAttribute("aria-label",ra)}
+ if(e.hasAttribute("href")){var h=e.getAttribute("href"),rh=trUrl(h);if(rh!==h)e.setAttribute("href",rh)}
+ if(tag==="INPUT"||tag==="TEXTAREA"){var v=e.value,dv=DICT[v];if(dv)e.value=dv[LI]}
+ var kids=e.childNodes;for(var i=0;i<kids.length;i++)trEl(kids[i]);
+}
+function trAll(){if(LANG==="pt")return;trEl(document.documentElement);var t=tr(document.title);if(t!==document.title)document.title=t}
+if(typeof MutationObserver!=="undefined"){var obs=new MutationObserver(function(ms){if(LANG==="pt")return;for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==="characterData")trEl(m.target);else if(m.addedNodes)for(var j=0;j<m.addedNodes.length;j++)trEl(m.addedNodes[j])}});obs.observe(document.documentElement,{subtree:true,childList:true,characterData:true})}
+trAll();
+try{
+ var st=document.createElement("style");st.textContent=".mundo-langs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.mundo-langs button{min-height:32px;padding:4px 12px;font-size:13px;border-radius:99px;border:1px solid var(--soft,#A7B2BA);background:transparent;color:var(--soft,#A7B2BA);cursor:pointer}.mundo-langs button.on{background:var(--t,#19B5A5);border-color:var(--t,#19B5A5);color:var(--on,#0B2E2A);font-weight:650}";document.head.appendChild(st);
+ var hd=document.querySelector("header");
+ if(hd){var bar=document.createElement("div");bar.className="mundo-langs";
+  [["pt","Português"],["en","English"],["es","Español"]].forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[1];if(x[0]===LANG)b.className="on";b.onclick=function(){try{localStorage.setItem("mundo-lang",x[0])}catch(e){}location.reload()};bar.appendChild(b)});
+  hd.appendChild(bar)}
+ document.documentElement.lang=(LANG==="pt")?"pt-BR":LANG;
+}catch(e){}
+})();
+
+</script>
+</body>
+</html>
