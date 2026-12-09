@@ -421,7 +421,7 @@ f.addEventListener("submit",function(e){e.preventDefault();er.textContent="";
   document.getElementById("oc").textContent=code;document.getElementById("dtot").textContent=Z.tot+(s.pk?Z.cur+Z.p:Z.cur+(s.n*Z.m))+Z.mo;LAST={code:code,amt:s.pk?Z.p:s.n*Z.m};f.hidden=true;var d=document.getElementById("dn");d.hidden=false;d.scrollIntoView({behavior:"smooth",block:"center"})
  }).catch(function(){er.textContent=Z.e4;b.disabled=false;b.textContent=Z.send});
 });
-var PIX_KEY="";
+var PIX_KEY="58c26f5b-01f5-4045-b2d4-dc991fb8713b";
 var LAST=null;
 function crc(str){var c=0xFFFF;for(var i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return ("0000"+c.toString(16).toUpperCase()).slice(-4)}
 function tlv(id,v){return id+("0"+v.length).slice(-2)+v}
