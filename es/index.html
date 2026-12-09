@@ -162,6 +162,7 @@
   #qr{background:#fff;padding:10px;border-radius:12px}
   .k{font-size:13px;margin:14px 0 6px}
   code{display:block;word-break:break-all;background:#0a1020;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px;font-size:13px;color:#fff;text-align:left}
+  .paid{display:block;margin-top:18px;text-align:center;text-decoration:none}
   .cp{margin-top:8px;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--neon);background:transparent;color:#fff;font-size:15px;cursor:pointer}
   .limits{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:24px}
   .limits h2{font-size:22px}
@@ -323,6 +324,7 @@
     <ul>
       <li>No hay prueba aparte: el ejemplo en vivo de cada módulo es la prueba.</li>
       <li>Cada cliente recibe su propia copia, con su nombre y su WhatsApp ya configurados.</li>
+      <li>El pago se hace por Pix, por ahora.</li>
       <li>La mensualidad se cobra cada mes, por módulo o por el paquete.</li>
       <li>Si no se paga la mensualidad, tu copia sale del aire.</li>
     </ul>
@@ -359,7 +361,20 @@
     <p id="dtot"></p>
     <p>Tu copia se prepara después de que se confirme el pago.</p>
     <button type="button" class="cta sub" id="pay">Realizar pago</button>
-    <p id="paymsg" role="status"></p>
+    <div id="pixbox" hidden>
+      <p id="pixmsg"></p>
+      <div id="pixok" hidden>
+        <img id="qr" alt="QR Code Pix" width="220" height="220">
+        <p class="k">Clave Pix (aleatoria)</p>
+        <code id="pk"></code>
+        <button type="button" class="cp" id="cpk">Copiar clave</button>
+        <p class="k">Pix copia y pega</p>
+        <code id="pc"></code>
+        <button type="button" class="cp" id="cpc">Copiar código</button>
+        <a class="cta sub paid" id="paid" href="#" target="_blank" rel="noopener" hidden>Ya pagué</a>
+        <p class="k" id="aftr">Después de pagar, confirmamos el pago y preparamos tu copia.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -381,6 +396,7 @@
   <a class="flink" href="https://fenyxclub.netlify.app" target="_blank" rel="noopener">Conocer Fenyx Club ↗</a>
 </footer>
 
+<script src="/mundo/qr.js"></script>
 <script>
 (function(){
 var L=document.documentElement.getAttribute("data-l")||"pt";
@@ -405,14 +421,26 @@ f.addEventListener("submit",function(e){e.preventDefault();er.textContent="";
  fd.append("detalhes","PEDIDO MUNDO | idioma da cópia: "+f.idioma.value+" | página: "+L);fd.append("itens","MUNDO: "+items);fd.append("total",total);fd.append("recorrencia","mensal");fd.append("referencias","(nenhuma)");
  var b=document.getElementById("sb");b.disabled=true;b.textContent=Z.sending;
  fetch("https://fenyxclub.netlify.app/",{method:"POST",body:fd,mode:"no-cors"}).then(function(){
-  document.getElementById("oc").textContent=code;document.getElementById("dtot").textContent=Z.tot+(s.pk?Z.cur+Z.p:Z.cur+(s.n*Z.m))+Z.mo;f.hidden=true;var d=document.getElementById("dn");d.hidden=false;d.scrollIntoView({behavior:"smooth",block:"center"})
+  document.getElementById("oc").textContent=code;document.getElementById("dtot").textContent=Z.tot+(s.pk?Z.cur+Z.p:Z.cur+(s.n*Z.m))+Z.mo;LAST={code:code,amt:s.pk?Z.p:s.n*Z.m};f.hidden=true;var d=document.getElementById("dn");d.hidden=false;d.scrollIntoView({behavior:"smooth",block:"center"})
  }).catch(function(){er.textContent=Z.e4;b.disabled=false;b.textContent=Z.send});
 });
-var PAY_URL="";
-var PM={pt:"O pagamento automático ainda está sendo preparado. O seu pedido já está registrado e a gente avisa você no WhatsApp que você informou assim que estiver disponível.",en:"Automatic payment is still being set up. Your order is already registered and we will message you on the WhatsApp number you gave as soon as it is available.",es:"El pago automático todavía se está preparando. Tu pedido ya está registrado y te avisamos al WhatsApp que indicaste en cuanto esté disponible."}[L];
+var PIX_KEY="58c26f5b-01f5-4045-b2d4-dc991fb8713b";
+var WA_NUMBER="";
+var LAST=null;
+function crc(str){var c=0xFFFF;for(var i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return ("0000"+c.toString(16).toUpperCase()).slice(-4)}
+function tlv(id,v){return id+("0"+v.length).slice(-2)+v}
+function emv(key,amt,txid){var mai=tlv("00","br.gov.bcb.pix")+tlv("01",key);var p=tlv("00","01")+tlv("01","11")+tlv("26",mai)+tlv("52","0000")+tlv("53","986")+tlv("54",amt.toFixed(2))+tlv("58","BR")+tlv("59","MUNDO")+tlv("60","BRASIL")+tlv("62",tlv("05",txid))+"6304";return p+crc(p)}
+var PM={pt:"",en:"Payment from abroad is being set up. We will message you on the WhatsApp number you gave with the payment options.",es:"El pago desde el exterior se está preparando. Te escribiremos al WhatsApp que indicaste con las opciones de pago."}[L];
 document.getElementById("pay").addEventListener("click",function(){
- if(PAY_URL){location.href=PAY_URL;return}
- document.getElementById("paymsg").textContent=PM});
+ var box=document.getElementById("pixbox"),msg=document.getElementById("pixmsg"),ok=document.getElementById("pixok");box.hidden=false;
+ if(L!=="pt"){msg.textContent=PM;return}
+ var code=emv(PIX_KEY,LAST.amt,LAST.code.replace(/\W/g,"").slice(0,25));
+ var q=qrcode(0,"M");q.addData(code);q.make();document.getElementById("qr").src=q.createDataURL(6,2);
+ document.getElementById("pk").textContent=PIX_KEY;document.getElementById("pc").textContent=code;ok.hidden=false;msg.textContent="";
+ if(WA_NUMBER){var a=document.getElementById("paid");a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Olá! Já paguei o pedido "+LAST.code+" do MUNDO ("+LAST.amt+" reais). Segue o comprovante.");a.hidden=false;document.getElementById("aftr").textContent="Depois de pagar, toque em Já paguei e envie o comprovante. Aí a sua cópia é preparada."}
+ box.scrollIntoView({behavior:"smooth",block:"start"})});
+function cp(id,btn){document.getElementById(btn).addEventListener("click",function(){var t=document.getElementById(id).textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent="OK"})}
+cp("pk","cpk");cp("pc","cpc");
 var prog=document.getElementById("prog");
 addEventListener("scroll",function(){var h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+"%"},{passive:true});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12});
