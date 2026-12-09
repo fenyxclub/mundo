@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es" data-l="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MUNDO — Herramientas para negocios de una persona | Fenyx Club</title>
+<meta name="description" content="MUNDO: 9 herramientas para llevar tu negocio desde el celular, desde US$ 6 al mes. Recordatorios de clientes, tienda, caja, acuerdos y más. Pídelo online.">
+<link rel="canonical" href="https://fenyxclub.github.io/mundo/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://fenyxclub.github.io/mundo/">
+<link rel="alternate" hreflang="en" href="https://fenyxclub.github.io/mundo/en/">
+<link rel="alternate" hreflang="es" href="https://fenyxclub.github.io/mundo/es/">
+<link rel="alternate" hreflang="x-default" href="https://fenyxclub.github.io/mundo/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MUNDO"><meta property="og:title" content="MUNDO — Herramientas para negocios de una persona | Fenyx Club"><meta property="og:description" content="MUNDO: 9 herramientas para llevar tu negocio desde el celular, desde US$ 6 al mes. Recordatorios de clientes, tienda, caja, acuerdos y más. Pídelo online."><meta property="og:url" content="https://fenyxclub.github.io/mundo/es/"><meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --bg:#04060c;
+    --bg2:#070b16;
+    --card:#0a1120;
+    --line:rgba(64,150,255,.18);
+    --neon:#3aa0ff;
+    --neon2:#6fd2ff;
+    --txt:#e8f1ff;
+    --dim:#9db4d4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;
+    background:linear-gradient(90deg,var(--neon),var(--neon2));
+    box-shadow:0 0 12px var(--neon);
+    z-index:50;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 20px}
+  /* orbs */
+  .orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.28;pointer-events:none;z-index:0}
+  .orb.a{width:340px;height:340px;background:#0b5fd0;top:-120px;right:-140px}
+  .orb.b{width:280px;height:280px;background:#00c2ff;top:46%;left:-160px;opacity:.16}
+  .orb.c{width:320px;height:320px;background:#0b5fd0;bottom:-140px;right:-120px;opacity:.2}
+  header,section,footer{position:relative;z-index:1}
+  /* hero */
+  .hero{min-height:92svh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:48px 0 32px}
+  .kicker{
+    display:inline-block;align-self:center;
+    font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--neon2);
+    border:1px solid var(--line);border-radius:999px;padding:7px 16px;
+    background:rgba(10,30,60,.35);backdrop-filter:blur(4px);
+  }
+  h1.logo{
+    font-size:clamp(72px,22vw,120px);
+    font-weight:900;letter-spacing:.06em;line-height:1.05;margin:26px 0 10px;
+    background:linear-gradient(180deg,#fff 10%,var(--neon2) 45%,var(--neon) 75%,#0b4fb8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 26px rgba(58,160,255,.45));
+  }
+  .tag{font-size:clamp(20px,5.6vw,26px);font-weight:700;margin-bottom:14px}
+  .sub{color:var(--dim);font-size:16px;max-width:40ch;margin:0 auto 30px}
+  .cta{
+    display:inline-block;align-self:center;text-decoration:none;
+    background:linear-gradient(90deg,var(--neon),#0b6fe0);color:#fff;
+    font-weight:700;font-size:16px;padding:15px 34px;border-radius:999px;
+    box-shadow:0 0 26px rgba(58,160,255,.5),inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .15s ease;
+  }
+  .cta:active{transform:scale(.97)}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .badge{
+    font-size:12.5px;color:var(--dim);
+    border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:6px 13px;
+    background:rgba(255,255,255,.03);
+  }
+  .scroll-hint{margin-top:38px;color:var(--dim);font-size:13px;animation:float 2.2s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  /* sections */
+  h2{font-size:clamp(26px,7vw,32px);font-weight:800;margin-bottom:8px}
+  h2 .hl{color:var(--neon2)}
+  .lead{color:var(--dim);margin-bottom:26px;font-size:15.5px}
+  section{padding:44px 0}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+  /* steps */
+  .steps{display:flex;flex-direction:column;gap:14px}
+  .step{
+    display:flex;gap:15px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;
+  }
+  .step .n{
+    flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    font-weight:800;color:#fff;background:linear-gradient(135deg,var(--neon),#0b4fb8);
+    box-shadow:0 0 14px rgba(58,160,255,.45);
+  }
+  .step b{display:block;margin-bottom:2px}
+  .step span{color:var(--dim);font-size:14.5px}
+  /* module cards */
+  .mods{display:flex;flex-direction:column;gap:16px}
+  .mod{
+    background:linear-gradient(180deg,rgba(16,30,56,.65),rgba(8,14,28,.9));
+    border:1px solid var(--line);border-radius:22px;padding:22px;
+    position:relative;overflow:hidden;
+  }
+  .mod::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(111,210,255,.7),transparent);
+  }
+  .mod .top{display:flex;align-items:center;gap:13px;margin-bottom:10px}
+  .mod .ic{
+    flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+    background:rgba(58,160,255,.12);border:1px solid rgba(58,160,255,.3);
+    box-shadow:inset 0 0 14px rgba(58,160,255,.15);
+  }
+  .mod .ic svg{width:23px;height:23px;stroke:var(--neon2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .mod h3{font-size:18.5px;font-weight:800}
+  .mod .mini{font-size:12px;color:var(--neon2);letter-spacing:.04em}
+  .mod p{color:var(--dim);font-size:14.5px;margin-bottom:16px}
+  .open{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    text-decoration:none;color:#fff;font-weight:700;font-size:15px;
+    border:1px solid rgba(58,160,255,.55);border-radius:14px;padding:13px;
+    background:rgba(58,160,255,.13);
+    box-shadow:0 0 18px rgba(58,160,255,.18);
+    transition:transform .15s ease,background .2s ease;
+  }
+  .open:active{transform:scale(.98);background:rgba(58,160,255,.25)}
+  /* honesty */
+  .price{margin:12px 0 0;color:var(--neon);font-weight:700;font-size:15px}
+  .plans{display:grid;gap:14px;margin:22px 0}
+  @media(min-width:700px){.plans{grid-template-columns:1fr 1fr}}
+  .plan{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:22px;text-align:center}
+  .plan.best{border-color:var(--neon)}
+  .plan .pn{color:var(--dim);font-size:14.5px}
+  .plan .pv{font-size:40px;font-weight:800;margin:6px 0;color:#fff}
+  .plan .pv small{font-size:16px;font-weight:600;color:var(--dim)}
+  .plan .pd{color:var(--dim);font-size:14px}
+  .soon{text-align:center;margin-top:20px;color:var(--dim);font-size:15px;font-weight:600}
+  .langs{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .langs a{min-height:32px;padding:5px 14px;font-size:13px;border-radius:99px;border:1px solid rgba(255,255,255,.25);color:var(--dim);text-decoration:none}
+  .langs a.on{background:var(--neon);border-color:var(--neon);color:#04060c;font-weight:700}
+  .oform{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:20px;margin-top:20px}
+  .oform fieldset{border:0;margin:0 0 12px;padding:0}
+  .oform legend{font-weight:700;margin-bottom:8px}
+  .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+  .chk input{width:22px;height:22px;accent-color:var(--neon)}
+  .chk.pk{border-top:1px solid rgba(255,255,255,.1);margin-top:6px;padding-top:6px;font-weight:700}
+  .fld{display:block;margin:14px 0;font-size:14px;color:var(--dim)}
+  .fld input,.fld select{display:block;width:100%;margin-top:6px;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0a1020;color:#fff;font-size:16px;box-sizing:border-box}
+  .total{font-weight:700;font-size:17px;margin:14px 0;color:#fff}
+  .oform .sub{width:100%;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+  .err{color:#ff8a8a;font-size:14px;min-height:18px;margin:10px 0 0}
+  .done{background:var(--card);border:1px solid var(--neon);border-radius:22px;padding:22px;margin-top:20px}
+  .done h3{margin:0 0 8px}
+  .done p{color:var(--dim);font-size:15px}
+  .done b{color:#fff}
+  #pixbox{margin-top:16px;text-align:center}
+  #qr{background:#fff;padding:10px;border-radius:12px}
+  .k{font-size:13px;margin:14px 0 6px}
+  code{display:block;word-break:break-all;background:#0a1020;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px;font-size:13px;color:#fff;text-align:left}
+  .cp{margin-top:8px;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--neon);background:transparent;color:#fff;font-size:15px;cursor:pointer}
+  .limits{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:24px}
+  .limits h2{font-size:22px}
+  .limits li{color:var(--dim);font-size:14.5px;margin:12px 0 0 18px}
+  .limits li::marker{color:var(--neon)}
+  /* footer */
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:40px 0 56px;text-align:center}
+  .fenyx{font-weight:900;letter-spacing:.14em;font-size:15px;
+    background:linear-gradient(90deg,var(--neon2),var(--neon));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  footer p{color:var(--dim);font-size:13.5px;margin:10px auto 18px;max-width:34ch}
+  .flink{color:var(--neon2);text-decoration:none;font-weight:700;font-size:15px;
+    border:1px solid rgba(58,160,255,.4);border-radius:999px;padding:11px 24px;display:inline-block}
+  @media(min-width:760px){
+    .wrap{max-width:960px;padding:0 32px}
+    .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<header class="hero wrap">
+  <span class="kicker">Fenyx Club presenta</span>
+  <h1 class="logo">MUNDO</h1>
+  <p class="tag">Herramientas para quien lleva su negocio solo.</p>
+  <p class="sub">9 módulos que funcionan directo en el celular, con tus datos solo en tu aparato. Tú anotas, el módulo organiza — y WhatsApp lleva el mensaje listo.</p>
+  <a class="cta" href="#modulos">Conocer los módulos</a>
+  <div class="badges">
+    <span class="badge">Desde US$ 6/mes</span>
+    <span class="badge">Ejemplo en vivo para probar</span>
+    <span class="badge">Datos solo en tu aparato</span>
+    <span class="badge">Hecho para el celular</span>
+  </div>
+  <nav class="langs" aria-label="Idioma"><a href="/mundo/" data-l="pt">Português</a><a href="/mundo/en/" data-l="en">English</a><a href="/mundo/es/" data-l="es">Español</a></nav>
+  <div class="scroll-hint">▼ desliza para ver</div>
+</header>
+
+<section class="wrap reveal">
+  <h2>Cómo <span class="hl">funciona</span></h2>
+  <p class="lead">Cada módulo tiene un ejemplo en vivo, con datos de mentira, para que lo pruebes antes de contratar. El ejemplo es tu prueba.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><b>Prueba el ejemplo</b><span>Toca "Ver ejemplo en vivo". Funciona en el navegador del celular, sin descargar nada.</span></div></div>
+    <div class="step"><div class="n">2</div><div><b>Recibe tu copia</b><span>Cada cliente tiene su propia copia, ya configurada con su nombre y su WhatsApp.</span></div></div>
+    <div class="step"><div class="n">3</div><div><b>Úsalo en el día a día</b><span>Recordatorios, cobros y mensajes listos para enviar por WhatsApp.</span></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="modulos">
+  <div class="reveal">
+    <h2>Los <span class="hl">módulos</span></h2>
+    <p class="lead">Contrata uno o todos. Cada uno resuelve una parte del negocio.</p>
+  </div>
+  <div class="mods">
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
+        <div><h3>Painel Único</h3><div class="mini">El centro del negocio</div></div>
+      </div>
+      <p>Tu negocio en 3 avisos al día. El panel lee tus números y muestra solo lo que te necesita ahora: a quién cobrar, qué entregar, cómo está la caja.</p>
+      <div class="price">US$ 6/mes</div>
+      <a class="open" href="https://fenyxclub.github.io/painel-unico/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+        <div><h3>Clientes con recordatorios</h3><div class="mini">A quién llamar hoy</div></div>
+      </div>
+      <p>Cada día muestra a quién debes llamar — cumpleaños, cliente desaparecido, hora de volver a comprar — con el mensaje listo en WhatsApp.</p>
+      <div class="price">US$ 6/mes</div>
+      <a class="open" href="https://fenyxclub.github.io/clientes-lembretes/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><path d="M9 20v-6h6v6"/></svg></div>
+        <div><h3>Vitrine Mundo</h3><div class="mini">Tu tienda en un enlace</div></div>
+      </div>
+      <p>Tus productos en un solo enlace. El cliente lo abre y ve la tienda en su idioma y moneda, arma la bolsa y pide por tu WhatsApp.</p>
+      <div class="price">US$ 6/mes</div>
+      <a class="open" href="https://fenyxclub.github.io/vitrine-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div>
+        <div><h3>Cadeira Cheia</h3><div class="mini">Lista de espera</div></div>
+      </div>
+      <p>Lista de espera en el celular. ¿Se abrió un turno? Toca llamar y WhatsApp abre con el mensaje listo para el siguiente de la fila.</p>
+      <div class="price">US$ 6/mes</div>
+      <a class="open" href="https://fenyxclub.github.io/cadeira-cheia/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.8c0-1.2 1-2 2.5-2s2.5.8 2.5 1.9c0 2.7-5 2.2-5 4.9 0 1.1 1 1.9 2.5 1.9s2.5-.8 2.5-2"/><path d="M12 6v12"/></svg></div>
+        <div><h3>Dinero</h3><div class="mini">Caja, presupuestos y deudas</div></div>
+      </div>
+      <p>Caja del mes, presupuestos con validez y la lista de quién te debe. El atraso se calcula por la fecha y el cobro sale listo en WhatsApp.</p>
+      <div class="price">US$ 6/mes</div>
+      <a class="open" href="https://fenyxclub.github.io/dinheiro-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+        <div><h3>Acuerdos con etapas y prueba</h3><div class="mini">Pedidos grandes</div></div>
+      </div>
+      <p>Divide lo acordado en etapas con plazo. Cada entrega registrada se vuelve prueba, con fecha y hora. Si se atrasa, el módulo lo marca y prepara el cobro.</p>
+      <div class="price">US$ 6/mes</div>
+      <a class="open" href="https://fenyxclub.github.io/acordos-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+        <div><h3>Contenido y Marketing</h3><div class="mini">Lo que convierte en pedidos</div></div>
+      </div>
+      <p>Anota en 1 minuto el resultado de cada post. Con algunos registros, el módulo muestra lo que funciona mejor y sugiere el próximo post.</p>
+      <div class="price">US$ 6/mes</div>
+      <a class="open" href="https://fenyxclub.github.io/conteudo-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.5 0-2.9-.3-4.1-.9L3 20l1.2-4.1a8 8 0 0 1-1.2-4.4A8.4 8.4 0 0 1 11.5 3a8.4 8.4 0 0 1 9.5 8.5z"/></svg></div>
+        <div><h3>Pregúntale a MUNDO</h3><div class="mini">Asistente de negocio</div></div>
+      </div>
+      <p>Completa tus números y pregunta: "¿cómo aumento las ventas?". Recibe un plan armado con tu realidad. (Simulación por reglas, no es IA.)</p>
+      <div class="price">US$ 6/mes</div>
+      <a class="open" href="https://fenyxclub.github.io/pergunte-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+        <div><h3>Atendente en WhatsApp</h3><div class="mini">Respuestas listas</div></div>
+      </div>
+      <p>Genera mensaje de saludo, de ausencia y respuestas rápidas listas para pegar en tu WhatsApp Business. Sin conectar nada.</p>
+      <div class="price">US$ 6/mes</div>
+      <a class="open" href="https://fenyxclub.github.io/atendente-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap reveal" id="precos">
+  <h2>Cuánto <span class="hl">cuesta</span></h2>
+  <p class="lead">Un precio mensual simple. Elige un módulo o llévalos todos.</p>
+  <div class="plans">
+    <div class="plan"><div class="pn">Por módulo</div><div class="pv">US$ 6<small>/mes</small></div><div class="pd">Cada módulo que elijas.</div></div>
+    <div class="plan best"><div class="pn">Paquete con los 9 módulos</div><div class="pv">US$ 14<small>/mes</small></div><div class="pd">Todos los módulos, por el precio de poco más de dos.</div></div>
+  </div>
+  <div class="limits">
+    <ul>
+      <li>No hay prueba aparte: el ejemplo en vivo de cada módulo es la prueba.</li>
+      <li>Cada cliente recibe su propia copia, con su nombre y su WhatsApp ya configurados.</li>
+      <li>El pago se hace por Pix, por ahora.</li>
+      <li>Si no se paga la mensualidad, tu copia sale del aire.</li>
+    </ul>
+  </div>
+  <a class="cta" href="#pedido">Hacer un pedido</a>
+</section>
+
+<section class="wrap reveal" id="pedido">
+  <h2>Hacer un <span class="hl">pedido</span></h2>
+  <p class="lead">Elige los módulos y cuéntanos quién eres. El pedido nos llega directo.</p>
+  <form id="of" class="oform" novalidate>
+    <fieldset><legend>Módulos</legend>
+<label class="chk"><input type="checkbox" name="mod" value="Painel Único"><span>Painel Único</span></label>
+<label class="chk"><input type="checkbox" name="mod" value="Clientes com lembretes"><span>Clientes con recordatorios</span></label>
+<label class="chk"><input type="checkbox" name="mod" value="Vitrine Mundo"><span>Vitrine Mundo</span></label>
+<label class="chk"><input type="checkbox" name="mod" value="Cadeira Cheia"><span>Cadeira Cheia</span></label>
+<label class="chk"><input type="checkbox" name="mod" value="Dinheiro"><span>Dinero</span></label>
+<label class="chk"><input type="checkbox" name="mod" value="Acordos com etapas e prova"><span>Acuerdos con etapas y prueba</span></label>
+<label class="chk"><input type="checkbox" name="mod" value="Conteúdo e Marketing"><span>Contenido y Marketing</span></label>
+<label class="chk"><input type="checkbox" name="mod" value="Pergunte ao MUNDO"><span>Pregúntale a MUNDO</span></label>
+<label class="chk"><input type="checkbox" name="mod" value="Atendente no WhatsApp"><span>Atendente en WhatsApp</span></label>
+<label class="chk pk"><input type="checkbox" name="pack" value="1"><span>Paquete con los 9 módulos</span></label>
+    </fieldset>
+    <label class="fld">Idioma de tu copia<select name="idioma"><option value="Português">Português</option><option value="English">English</option><option value="Español">Español</option></select></label>
+    <label class="fld">Nombre de tu negocio<input name="negocio" type="text" autocomplete="organization" maxlength="80" placeholder="Ex.: Doceria da Ana"></label>
+    <label class="fld">Tu WhatsApp (con código de país)<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+55 71 90000-0000"></label>
+    <div class="total" id="tot" aria-live="polite">Total: elige un módulo</div>
+    <button type="submit" class="cta sub" id="sb">Enviar pedido</button>
+    <p class="err" id="er" role="alert"></p>
+  </form>
+  <div class="done" id="dn" hidden>
+    <h3>¡Pedido recibido!</h3>
+    <p>Código del pedido: <b id="oc"></b></p>
+    <p id="dtot"></p>
+    <p>Tu copia se prepara después de que se confirme el pago.</p>
+    <button type="button" class="cta sub" id="pay">Realizar pago</button>
+    <div id="pixbox" hidden>
+      <p id="pixmsg"></p>
+      <div id="pixok" hidden>
+        <img id="qr" alt="QR Code Pix" width="220" height="220">
+        <p class="k">Clave Pix (aleatoria)</p>
+        <code id="pk"></code>
+        <button type="button" class="cp" id="cpk">Copiar clave</button>
+        <p class="k">Pix copia y pega</p>
+        <code id="pc"></code>
+        <button type="button" class="cp" id="cpc">Copiar código</button>
+        <p class="k">Después de pagar, te escribimos al WhatsApp que indicaste para recibir el comprobante y confirmar. Luego se prepara tu copia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="limits">
+    <h2>Lo que <span class="hl">necesitas saber</span></h2>
+    <ul>
+      <li>Nada se envía solo: tú revisas cada mensaje antes de mandarlo por WhatsApp.</li>
+      <li>Tus datos quedan guardados solo en el aparato donde los anotaste. Si los borras, se acabó.</li>
+      <li>El módulo Acuerdos organiza y guarda pruebas, pero no es contrato ni documento legal.</li>
+      <li>Pregúntale a MUNDO es una simulación por reglas: ayuda para decidir, no una garantía.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="wrap reveal">
+  <div class="fenyx">FENYX CLUB</div>
+  <p>MUNDO es hecho por Fenyx Club: posts, sitios y servicios digitales para negocios, atención online en todo Brasil.</p>
+  <a class="flink" href="https://fenyxclub.netlify.app" target="_blank" rel="noopener">Conocer Fenyx Club ↗</a>
+</footer>
+
+<script src="/mundo/qr.js"></script>
+<script>
+(function(){
+var L=document.documentElement.getAttribute("data-l")||"pt";
+var Z={pt:{cur:"R$ ",m:12,p:30,mo:"/mês",tot:"Total: ",none:"Total: escolha um módulo",pk:"Pacote com os 9 módulos: ",hint:" (com 3 ou mais módulos o pacote sai mais barato)",e1:"Escolha pelo menos um módulo.",e2:"Informe o nome do seu negócio.",e3:"Informe um WhatsApp válido.",e4:"Não foi possível enviar agora. Tente de novo em instantes.",send:"Enviar pedido",sending:"Enviando..."},
+en:{cur:"US$ ",m:6,p:14,mo:"/month",tot:"Total: ",none:"Total: pick a module",pk:"Package with all 9 modules: ",hint:" (with 3 or more modules the package is cheaper)",e1:"Pick at least one module.",e2:"Enter your business name.",e3:"Enter a valid WhatsApp number.",e4:"Could not send right now. Please try again shortly.",send:"Send order",sending:"Sending..."},
+es:{cur:"US$ ",m:6,p:14,mo:"/mes",tot:"Total: ",none:"Total: elige un módulo",pk:"Paquete con los 9 módulos: ",hint:" (con 3 o más módulos el paquete sale más barato)",e1:"Elige al menos un módulo.",e2:"Escribe el nombre de tu negocio.",e3:"Escribe un WhatsApp válido.",e4:"No se pudo enviar ahora. Inténtalo de nuevo en un momento.",send:"Enviar pedido",sending:"Enviando..."}}[L];
+var f=document.getElementById("of"),tot=document.getElementById("tot"),er=document.getElementById("er");
+document.querySelectorAll(".langs a").forEach(function(a){if(a.getAttribute("data-l")===L)a.className="on"});
+function sel(){var c=f.querySelectorAll('input[name=mod]:checked'),pk=f.pack.checked;return{n:c.length,pk:pk||c.length>=3,names:[].map.call(c,function(x){return x.nextElementSibling.textContent})}}
+function upd(){var s=sel();if(!s.n&&!f.pack.checked){tot.textContent=Z.none;return}
+ if(s.pk){tot.textContent=Z.pk+Z.cur+Z.p+Z.mo+(f.pack.checked?"":Z.hint)}else tot.textContent=Z.tot+Z.cur+(s.n*Z.m)+Z.mo}
+f.addEventListener("change",upd);upd();
+f.addEventListener("submit",function(e){e.preventDefault();er.textContent="";
+ var s=sel(),nm=f.negocio.value.trim(),wa=f.whatsapp.value.trim();
+ if(!s.n&&!f.pack.checked){er.textContent=Z.e1;return}
+ if(!nm){er.textContent=Z.e2;return}
+ if(wa.replace(/\D/g,"").length<8){er.textContent=Z.e3;return}
+ var code="MUNDO-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ var items=f.pack.checked?"PACOTE 9 módulos":s.names.join(" | ")+(s.pk?" (3+ módulos: cobrar pacote)":"");
+ var total=s.pk?(L==="pt"?"R$ 30/mês":"US$ 14/month"):(L==="pt"?"R$ "+(s.n*12)+"/mês":"US$ "+(s.n*6)+"/month");
+ var fd=new FormData();fd.append("form-name","pedido-fenyx");fd.append("pedido",code);fd.append("nome",nm);fd.append("negocio",nm+" (MUNDO)");fd.append("whatsapp",wa);
+ fd.append("detalhes","PEDIDO MUNDO | idioma da cópia: "+f.idioma.value+" | página: "+L);fd.append("itens","MUNDO: "+items);fd.append("total",total);fd.append("recorrencia","mensal, Pix manual");fd.append("referencias","(nenhuma)");
+ var b=document.getElementById("sb");b.disabled=true;b.textContent=Z.sending;
+ fetch("https://fenyxclub.netlify.app/",{method:"POST",body:fd,mode:"no-cors"}).then(function(){
+  document.getElementById("oc").textContent=code;document.getElementById("dtot").textContent=Z.tot+(s.pk?Z.cur+Z.p:Z.cur+(s.n*Z.m))+Z.mo;LAST={code:code,amt:s.pk?Z.p:s.n*Z.m};f.hidden=true;var d=document.getElementById("dn");d.hidden=false;d.scrollIntoView({behavior:"smooth",block:"center"})
+ }).catch(function(){er.textContent=Z.e4;b.disabled=false;b.textContent=Z.send});
+});
+var PIX_KEY="";
+var LAST=null;
+function crc(str){var c=0xFFFF;for(var i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return ("0000"+c.toString(16).toUpperCase()).slice(-4)}
+function tlv(id,v){return id+("0"+v.length).slice(-2)+v}
+function emv(key,amt,txid){var mai=tlv("00","br.gov.bcb.pix")+tlv("01",key);var p=tlv("00","01")+tlv("01","11")+tlv("26",mai)+tlv("52","0000")+tlv("53","986")+tlv("54",amt.toFixed(2))+tlv("58","BR")+tlv("59","MUNDO")+tlv("60","BRASIL")+tlv("62",tlv("05",txid))+"6304";return p+crc(p)}
+var PM={pt:{none:"A chave Pix será informada em breve. A gente chama você no WhatsApp que você informou com os dados para pagar.",intl:""},en:{none:"",intl:"Payment from abroad is being set up. We will message you on the WhatsApp number you gave with the payment options."},es:{none:"",intl:"El pago desde el exterior se está preparando. Te escribiremos al WhatsApp que indicaste con las opciones de pago."}}[L];
+document.getElementById("pay").addEventListener("click",function(){
+ var box=document.getElementById("pixbox"),msg=document.getElementById("pixmsg"),ok=document.getElementById("pixok");box.hidden=false;
+ if(L!=="pt"){msg.textContent=PM.intl;return}
+ if(!PIX_KEY){msg.textContent=PM.none;return}
+ var code=emv(PIX_KEY,LAST.amt,LAST.code.replace(/\W/g,"").slice(0,25));
+ var q=qrcode(0,"M");q.addData(code);q.make();document.getElementById("qr").src=q.createDataURL(6,2);
+ document.getElementById("pk").textContent=PIX_KEY;document.getElementById("pc").textContent=code;ok.hidden=false;msg.textContent="";
+ box.scrollIntoView({behavior:"smooth",block:"start"})});
+function cp(id,btn){document.getElementById(btn).addEventListener("click",function(){var t=document.getElementById(id).textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent="OK"})}
+cp("pk","cpk");cp("pc","cpc");
+var prog=document.getElementById("prog");
+addEventListener("scroll",function(){var h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+"%"},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
