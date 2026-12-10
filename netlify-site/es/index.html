@@ -183,6 +183,18 @@
     .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .steps{display:grid;grid-template-columns:repeat(3,1fr)}
   }
+  /* a11y + exemplo em destaque */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .scroll-hint{animation:none}
+  }
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--neon2);outline-offset:2px}
+  .cta-row{display:flex;flex-direction:column;gap:12px;align-items:center}
+  .cta2{display:inline-block;color:var(--neon2);font-weight:700;font-size:15px;text-decoration:none;padding:13px 26px;border-radius:999px;border:1px solid rgba(58,160,255,.45)}
+  .mod.featured{border-color:rgba(58,160,255,.55);box-shadow:0 0 30px rgba(58,160,255,.16)}
+  .demo-note{font-size:13px;color:var(--dim);margin-top:12px;text-align:center}
+  .langs a{min-height:44px;padding:11px 16px}
 </style>
 </head>
 <body>
@@ -194,8 +206,11 @@
   <svg class="omark" viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><circle cx="32" cy="32" r="15" fill="#F5EFE4"/><ellipse cx="32" cy="32" rx="28" ry="10.5" transform="rotate(-25 32 32)" fill="none" stroke="#F2694B" stroke-width="4"/><circle cx="53" cy="23" r="4.5" fill="#F2694B"/></svg>
   <h1 class="logo">MUNDO</h1>
   <p class="tag">Herramientas para quien lleva su negocio solo.</p>
-  <p class="sub">9 módulos que funcionan directo en el celular, con tus datos solo en tu aparato. Tú anotas, el módulo organiza — y WhatsApp lleva el mensaje listo.</p>
-  <a class="cta" href="#modulos">Conocer los módulos</a>
+  <p class="sub">Un conjunto de herramientas simples para organizar el día a día de tu negocio, directo en el celular: montar un catálogo para mandar a los clientes, anotar lo que entra y sale de la caja y recordar a quién debes llamar. Tú anotas, el módulo organiza — y WhatsApp lleva el mensaje listo.</p>
+  <div class="cta-row">
+    <a class="cta" href="#exemplo">Ver un ejemplo funcionando</a>
+    <a class="cta2" href="#modulos">Conocer los 9 módulos</a>
+  </div>
   <div class="badges">
     <span class="badge">Desde US$ 6/mes</span>
     <span class="badge">Ejemplo en vivo para probar</span>
@@ -205,6 +220,22 @@
   <nav class="langs" aria-label="Idioma"><a href="/" data-l="pt">Português</a><a href="/en/" data-l="en">English</a><a href="/es/" data-l="es">Español</a></nav>
   <div class="scroll-hint">▼ desliza para ver</div>
 </header>
+
+<section class="wrap" id="exemplo">
+  <div class="reveal">
+    <h2>Mira un ejemplo <span class="hl">funcionando</span></h2>
+    <p class="lead">Toca, navega y prueba lo que tu cliente vería. Los datos son de mentira.</p>
+  </div>
+  <div class="mod featured reveal">
+    <div class="top">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><path d="M9 20v-6h6v6"/></svg></div>
+      <div><h3>Vitrine Mundo</h3><div class="mini">Tu tienda en un enlace</div></div>
+    </div>
+    <p>Esta es la vitrina de una dulcería de mentira. Los productos quedan en un solo link, en el idioma y la moneda del cliente.</p>
+    <a class="open" href="https://fenyxclub.github.io/vitrine-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+    <p class="demo-note">Funciona en el navegador del celular, sin bajar nada.</p>
+  </div>
+</section>
 
 <section class="wrap reveal">
   <h2>Cómo <span class="hl">funciona</span></h2>
@@ -219,18 +250,28 @@
 <section class="wrap" id="modulos">
   <div class="reveal">
     <h2>Los <span class="hl">módulos</span></h2>
-    <p class="lead">Contrata uno o todos. Cada uno resuelve una parte del negocio.</p>
+    <p class="lead">Son 9 en total. Contrata uno o todos — cada uno resuelve una parte del negocio.</p>
   </div>
   <div class="mods">
 
     <div class="mod reveal">
       <div class="top">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
-        <div><h3>Painel Único</h3><div class="mini">El centro del negocio</div></div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><path d="M9 20v-6h6v6"/></svg></div>
+        <div><h3>Vitrine Mundo</h3><div class="mini">Tu tienda en un enlace</div></div>
       </div>
-      <p>Tu negocio en 3 avisos al día. El panel lee tus números y muestra solo lo que te necesita ahora: a quién cobrar, qué entregar, cómo está la caja.</p>
+      <p>Tus productos en un solo enlace. El cliente lo abre y ve la tienda en su idioma y moneda, arma la bolsa y pide por tu WhatsApp.</p>
       <div class="price">US$ 6/mes</div>
-      <a class="open" href="https://fenyxclub.github.io/painel-unico/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+      <a class="open" href="https://fenyxclub.github.io/vitrine-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+    </div>
+
+    <div class="mod reveal">
+      <div class="top">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.8c0-1.2 1-2 2.5-2s2.5.8 2.5 1.9c0 2.7-5 2.2-5 4.9 0 1.1 1 1.9 2.5 1.9s2.5-.8 2.5-2"/><path d="M12 6v12"/></svg></div>
+        <div><h3>Dinero</h3><div class="mini">Caja, presupuestos y deudas</div></div>
+      </div>
+      <p>Caja del mes, presupuestos con validez y la lista de quién te debe. El atraso se calcula por la fecha y el cobro sale listo en WhatsApp.</p>
+      <div class="price">US$ 6/mes</div>
+      <a class="open" href="https://fenyxclub.github.io/dinheiro-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
     </div>
 
     <div class="mod reveal">
@@ -245,12 +286,12 @@
 
     <div class="mod reveal">
       <div class="top">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><path d="M9 20v-6h6v6"/></svg></div>
-        <div><h3>Vitrine Mundo</h3><div class="mini">Tu tienda en un enlace</div></div>
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+        <div><h3>Atendente en WhatsApp</h3><div class="mini">Respuestas listas</div></div>
       </div>
-      <p>Tus productos en un solo enlace. El cliente lo abre y ve la tienda en su idioma y moneda, arma la bolsa y pide por tu WhatsApp.</p>
+      <p>Genera mensaje de saludo, de ausencia y respuestas rápidas listas para pegar en tu WhatsApp Business. Sin conectar nada.</p>
       <div class="price">US$ 6/mes</div>
-      <a class="open" href="https://fenyxclub.github.io/vitrine-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+      <a class="open" href="https://fenyxclub.github.io/atendente-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
     </div>
 
     <div class="mod reveal">
@@ -261,16 +302,6 @@
       <p>Lista de espera en el celular. ¿Se abrió un turno? Toca llamar y WhatsApp abre con el mensaje listo para el siguiente de la fila.</p>
       <div class="price">US$ 6/mes</div>
       <a class="open" href="https://fenyxclub.github.io/cadeira-cheia/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
-    </div>
-
-    <div class="mod reveal">
-      <div class="top">
-        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.8c0-1.2 1-2 2.5-2s2.5.8 2.5 1.9c0 2.7-5 2.2-5 4.9 0 1.1 1 1.9 2.5 1.9s2.5-.8 2.5-2"/><path d="M12 6v12"/></svg></div>
-        <div><h3>Dinero</h3><div class="mini">Caja, presupuestos y deudas</div></div>
-      </div>
-      <p>Caja del mes, presupuestos con validez y la lista de quién te debe. El atraso se calcula por la fecha y el cobro sale listo en WhatsApp.</p>
-      <div class="price">US$ 6/mes</div>
-      <a class="open" href="https://fenyxclub.github.io/dinheiro-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
     </div>
 
     <div class="mod reveal">
@@ -305,12 +336,12 @@
 
     <div class="mod reveal">
       <div class="top">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
-        <div><h3>Atendente en WhatsApp</h3><div class="mini">Respuestas listas</div></div>
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
+        <div><h3>Painel Único</h3><div class="mini">El centro del negocio</div></div>
       </div>
-      <p>Genera mensaje de saludo, de ausencia y respuestas rápidas listas para pegar en tu WhatsApp Business. Sin conectar nada.</p>
+      <p>Tu negocio en 3 avisos al día. El panel lee tus números y muestra solo lo que te necesita ahora: a quién cobrar, qué entregar, cómo está la caja.</p>
       <div class="price">US$ 6/mes</div>
-      <a class="open" href="https://fenyxclub.github.io/atendente-mundo/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
+      <a class="open" href="https://fenyxclub.github.io/painel-unico/" target="_blank" rel="noopener">Ver ejemplo en vivo ↗</a>
     </div>
 
   </div>
